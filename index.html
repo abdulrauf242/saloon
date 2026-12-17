@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naz Beauty Studio | Luxury Salon &amp; Spa</title>
+  <meta name="description"
+    content="Naz Beauty Saloon — Karachi's premier luxury salon & spa offering bespoke hair styling, skin & facials, bridal artistry, and holistic wellness." />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0a191e',
+              surface: '#0f242b',
+              sage: '#4a9878',
+              sageLight: '#5db18e',
+              gold: '#d8b65c',
+              goldLight: '#e6ca7d',
+              offwhite: '#f4f7f6',
+              muted: '#9ab0ad'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f6;
+      color: #0a191e;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle Hero Ambient Glow */
+    .hero-ambient {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(74, 152, 120, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(216, 182, 92, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(74, 152, 120, 0.12) 0%, transparent 50%),
+        #0a191e;
+    }
+
+    /* Glassmorphism Navbar */
+    .glass-nav {
+      background: rgba(10, 25, 30, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Smooth View Transition */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active Nav Underline Indicator */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #d8b65c;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: #d8b65c;
+    }
+
+    /* Hover Lift Card */
+    .luxury-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -15px rgba(10, 25, 30, 0.18);
+      border-color: #d8b65c;
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .faq-item.open .faq-content {
+      max-height: 240px;
+      opacity: 1;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Subtle Pulse for WhatsApp Floating Button */
+    @keyframes softPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(74, 152, 120, 0.65);
+      }
+
+      50% {
+        box-shadow: 0 0 0 14px rgba(74, 152, 120, 0);
+      }
+    }
+
+    .wa-pulse {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* Book Now Modal Transition */
+    #bookNowModal {
+      transition: opacity 0.25s ease;
+    }
+
+    #bookNowModal.modal-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a191e;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #4a9878;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d8b65c;
+    }
+  </style>
+</head>
+
+<body class="flex min-h-screen flex-col">
+
+  <!-- ==================== SHARED STICKY NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 border-b border-brand-gold/20">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+
+      <!-- Brand Logo & Geometric Monogram -->
+      <button type="button" onclick="navigateTo('home')"
+        class="flex items-center gap-3 text-left group focus:outline-none">
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-gold/40 bg-brand-surface shadow-inner transition group-hover:border-brand-gold">
+          <!-- Custom Geometric Monogram SVG -->
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M16 3C16 3 6 12.5 6 20C6 25.5228 10.4772 30 16 30C21.5228 30 26 25.5228 26 20C26 12.5 16 3 16 3Z"
+              stroke="#4a9878" stroke-width="2" fill="rgba(74,152,120,0.12)" />
+            <path d="M16 8L10.5 22H12.8L14.2 18.2H17.8L19.2 22H21.5L16 8ZM14.9 16.2L16 13L17.1 16.2H14.9Z"
+              fill="#d8b65c" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-editorial block text-lg font-bold tracking-wide text-white sm:text-xl">
+            Naz <span class="text-brand-gold">Beauty Saloon</span>
+          </span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.26em] text-brand-sageLight">
+            Luxury Salon &amp; Spa
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-brand-offwhite/85 md:flex">
+        <button type="button" data-nav="home" onclick="navigateTo('home')"
+          class="nav-link active transition hover:text-brand-gold">Home</button>
+        <button type="button" data-nav="services" onclick="navigateTo('services')"
+          class="nav-link transition hover:text-brand-gold">Services</button>
+        <button type="button" data-nav="about" onclick="navigateTo('about')"
+          class="nav-link transition hover:text-brand-gold">About</button>
+        <button type="button" data-nav="contact" onclick="navigateTo('contact')"
+          class="nav-link transition hover:text-brand-gold">Contact</button>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden items-center gap-3 md:flex">
+        <button type="button" onclick="openBookModal()"
+          class="rounded-xl bg-brand-gold px-5 py-2.5 text-sm font-bold text-brand-dark shadow-lg shadow-brand-gold/15 transition hover:bg-brand-goldLight">
+          Book Now
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+        class="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-gold/30 bg-brand-surface text-white md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden border-t border-brand-gold/20 bg-brand-dark px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium">
+        <button type="button" data-nav="home" onclick="navigateTo('home')"
+          class="mobile-nav-link rounded-xl px-4 py-3 text-left text-brand-gold bg-brand-surface/80">Home</button>
+        <button type="button" data-nav="services" onclick="navigateTo('services')"
+          class="mobile-nav-link rounded-xl px-4 py-3 text-left text-white hover:bg-brand-surface">Services</button>
+        <button type="button" data-nav="about" onclick="navigateTo('about')"
+          class="mobile-nav-link rounded-xl px-4 py-3 text-left text-white hover:bg-brand-surface">About</button>
+        <button type="button" data-nav="contact" onclick="navigateTo('contact')"
+          class="mobile-nav-link rounded-xl px-4 py-3 text-left text-white hover:bg-brand-surface">Contact</button>
+        <button type="button" onclick="openBookModal()"
+          class="mt-2 rounded-xl bg-brand-gold px-4 py-3 text-center font-bold text-brand-dark">Book Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT (MULTI-PAGE SPA VIEWS) ==================== -->
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="view-home" class="page-view active">
+
+      <!-- Full-Bleed Luxury Hero -->
+      <div class="hero-ambient relative overflow-hidden text-white">
+        <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+
+            <!-- Hero Text -->
+            <div class="lg:col-span-7">
+              <div
+                class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-brand-surface/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                <span class="h-2 w-2 rounded-full bg-brand-sageLight animate-pulse"></span>
+                Clifton &amp; DHA Karachi's Sanctuary
+              </div>
+
+              <h1 class="font-editorial text-4xl font-bold leading-[1.12] tracking-tight sm:text-6xl">
+                Timeless Beauty, <br />
+                <span class="italic text-brand-gold">Botanical Luxury.</span>
+              </h1>
+
+              <p class="mt-6 max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg">
+                Step into a calm, architectural retreat where master stylists and holistic therapists blend global
+                artistry with organic botanical rituals tailored for you.
+              </p>
+
+              <div class="mt-8 flex flex-col gap-3.5 sm:flex-row">
+                <button type="button" onclick="openBookModal()"
+                  class="rounded-xl bg-brand-gold px-8 py-4 text-sm font-bold text-brand-dark shadow-xl shadow-brand-gold/20 transition hover:bg-brand-goldLight">
+                  Book Now
+                </button>
+                <button type="button" onclick="navigateTo('services')"
+                  class="rounded-xl border border-brand-sage/60 bg-brand-surface/70 px-8 py-4 text-sm font-semibold text-white transition hover:border-brand-gold hover:text-brand-gold">
+                  Explore Service Menu
+                </button>
+              </div>
+
+              <!-- Trust Metrics -->
+              <div class="mt-12 grid grid-cols-3 gap-4 border-t border-brand-gold/20 pt-8 sm:max-w-lg">
+                <div>
+                  <div class="font-editorial text-2xl font-bold text-brand-gold sm:text-3xl">4.9★</div>
+                  <p class="mt-1 text-xs text-brand-muted">Client Rating</p>
+                </div>
+                <div>
+                  <div class="font-editorial text-2xl font-bold text-brand-sageLight sm:text-3xl">12+</div>
+                  <p class="mt-1 text-xs text-brand-muted">Master Stylists</p>
+                </div>
+                <div>
+                  <div class="font-editorial text-2xl font-bold text-white sm:text-3xl">5,000+</div>
+                  <p class="mt-1 text-xs text-brand-muted">Happy Clients</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Visual Frame -->
+            <div class="lg:col-span-5">
+              <div
+                class="relative mx-auto max-w-md rounded-3xl border border-brand-gold/35 bg-brand-surface p-3 shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80"
+                  alt="Naz Beauty Studio Luxury Salon Interior"
+                  onerror="this.src='https://placehold.co/600x760/0f242b/d8b65c?text=Naz+Beauty+Saloon'"
+                  class="h-[380px] w-full rounded-2xl object-cover sm:h-[460px]" />
+                <div
+                  class="absolute -bottom-5 -left-4 right-4 rounded-2xl border border-brand-sage/40 bg-brand-dark/95 p-4 backdrop-blur-md sm:right-auto sm:w-64">
+                  <p class="text-[11px] font-semibold uppercase tracking-widest text-brand-sageLight">Signature Ritual
+                  </p>
+                  <p class="font-editorial mt-1 text-base font-bold text-white">24K Gold Facial</p>
+                  <p class="mt-0.5 text-xs text-brand-gold">PKR 12,500 • 75 Mins</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Signature Services Strip -->
+      <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-sage">Curated Rituals</span>
+            <h2 class="font-editorial mt-2 text-3xl font-bold text-brand-dark sm:text-4xl">Signature Services</h2>
+          </div>
+          <button type="button" onclick="navigateTo('services')"
+            class="text-sm font-bold text-brand-sage transition hover:text-brand-gold">
+            View Full Menu →
+          </button>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1 -->
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div
+              class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-dark text-brand-gold">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-brand-dark">Couture Hair Styling</h3>
+            <p class="mt-2 text-sm text-brand-dark/70">Precision cuts, keratin treatments, and ammonia-free balayage
+              glosses.</p>
+            <div class="mt-4 flex items-center justify-between border-t border-brand-dark/10 pt-3">
+              <span class="text-xs font-bold text-brand-sage">From PKR 4,500</span>
+              <button type="button" onclick="openBookModal('Signature Haircut & Blowout')"
+                class="text-xs font-bold text-brand-dark hover:text-brand-gold">Book Now →</button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div
+              class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-sage/15 text-brand-sage">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-brand-dark">Skin &amp; Facials</h3>
+            <p class="mt-2 text-sm text-brand-dark/70">Botanical HydraFacial, 24K gold radiance rituals, and brightening
+              peels.</p>
+            <div class="mt-4 flex items-center justify-between border-t border-brand-dark/10 pt-3">
+              <span class="text-xs font-bold text-brand-sage">From PKR 8,000</span>
+              <button type="button" onclick="openBookModal('24K Gold Radiance Facial')"
+                class="text-xs font-bold text-brand-dark hover:text-brand-gold">Book Now →</button>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div
+              class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-dark">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-brand-dark">Bridal &amp; Groom</h3>
+            <p class="mt-2 text-sm text-brand-dark/70">Bespoke Barat, Walima, and Nikah artistry with private suite
+              luxury.</p>
+            <div class="mt-4 flex items-center justify-between border-t border-brand-dark/10 pt-3">
+              <span class="text-xs font-bold text-brand-sage">From PKR 18,000</span>
+              <button type="button" onclick="openBookModal('Signature Bridal Makeup Package')"
+                class="text-xs font-bold text-brand-dark hover:text-brand-gold">Book Now →</button>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div
+              class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-dark text-brand-sageLight">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-brand-dark">Spa &amp; Wellness</h3>
+            <p class="mt-2 text-sm text-brand-dark/70">Aromatherapy massages, Moroccan hammam scrubs, and hot stone
+              therapy.</p>
+            <div class="mt-4 flex items-center justify-between border-t border-brand-dark/10 pt-3">
+              <span class="text-xs font-bold text-brand-sage">From PKR 6,500</span>
+              <button type="button" onclick="openBookModal('Aromatherapy Full Body Massage')"
+                class="text-xs font-bold text-brand-dark hover:text-brand-gold">Book Now →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Studio Experience Split Section -->
+      <div class="bg-brand-dark py-20 text-white">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div class="overflow-hidden rounded-3xl border border-brand-gold/30 p-2 bg-brand-surface">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+              alt="The Studio Experience"
+              onerror="this.src='https://placehold.co/700x520/0f242b/4a9878?text=The+Studio+Experience'"
+              class="h-80 w-full rounded-2xl object-cover sm:h-[420px]" />
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold">The Studio Experience</span>
+            <h2 class="font-editorial mt-3 text-3xl font-bold sm:text-4xl">Designed for Stillness, Crafted for Radiance
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
+              Every detail inside Naz Beauty Saloon — from our custom herbal tea bar to hospital-grade
+              sterilization and private bridal suites — is thoughtfully engineered to make you feel restored from the
+              moment you arrive.
+            </p>
+            <div class="mt-6 space-y-3 text-sm">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-sage text-xs font-bold text-brand-dark">✓</span>
+                <span>100% authentic international skincare &amp; botanical haircare</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-sage text-xs font-bold text-brand-dark">✓</span>
+                <span>One-on-one consultations before every color or skin ritual</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-sage text-xs font-bold text-brand-dark">✓</span>
+                <span>Tranquil soundscapes &amp; complimentary organic refreshments</span>
+              </div>
+            </div>
+            <button type="button" onclick="navigateTo('about')"
+              class="mt-8 rounded-xl border border-brand-gold px-6 py-3 text-sm font-bold text-brand-gold transition hover:bg-brand-gold hover:text-brand-dark">
+              Discover Our Story
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Testimonials -->
+      <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-sage">Client Love</span>
+          <h2 class="font-editorial mt-2 text-3xl font-bold text-brand-dark sm:text-4xl">Words From Our Guests</h2>
+        </div>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div class="text-brand-gold tracking-widest">★★★★★</div>
+            <p class="mt-4 text-sm italic leading-relaxed text-brand-dark/80">"The calmest luxury salon in Clifton. My
+              bridal makeup felt feather-light and stayed flawless for 12 hours. Truly unmatched elegance."</p>
+            <div class="mt-5 border-t border-brand-dark/10 pt-3">
+              <div class="font-bold text-brand-dark text-sm">Ayesha Rahman</div>
+              <div class="text-xs text-brand-sage">Bridal Client • DHA Phase 6</div>
+            </div>
+          </div>
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div class="text-brand-gold tracking-widest">★★★★★</div>
+            <p class="mt-4 text-sm italic leading-relaxed text-brand-dark/80">"Their balayage consultation is worth
+              every rupee. My hair actually feels healthier and shinier after coloring than it did before!"</p>
+            <div class="mt-5 border-t border-brand-dark/10 pt-3">
+              <div class="font-bold text-brand-dark text-sm">Sana Mirza</div>
+              <div class="text-xs text-brand-sage">Hair Ritual • Clifton Block 4</div>
+            </div>
+          </div>
+          <div class="luxury-card rounded-2xl border border-brand-dark/10 bg-white p-6">
+            <div class="text-brand-gold tracking-widest">★★★★★</div>
+            <p class="mt-4 text-sm italic leading-relaxed text-brand-dark/80">"I booked the aromatherapy massage and
+              men's executive facial. Spotless hygiene, polite staff, and deeply relaxing ambiance."</p>
+            <div class="mt-5 border-t border-brand-dark/10 pt-3">
+              <div class="font-bold text-brand-dark text-sm">Hamza Siddiqui</div>
+              <div class="text-xs text-brand-sage">Spa &amp; Grooming • PECHS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SERVICES ==================== -->
+    <section id="view-services" class="page-view">
+      <!-- Page Banner -->
+      <div class="bg-brand-dark py-16 text-center text-white">
+        <div class="mx-auto max-w-4xl px-4">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-sageLight">Bespoke Menu</span>
+          <h1 class="font-editorial mt-2 text-4xl font-bold sm:text-5xl">Our Services &amp; Pricing</h1>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-brand-muted sm:text-base">
+            Transparent PKR pricing with zero hidden charges. Select any category below to filter rituals, and book
+            directly with one click.
+          </p>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <!-- Category Filter Tabs -->
+        <div id="serviceFilters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <button type="button" data-cat="All"
+            class="filter-btn rounded-full bg-brand-dark px-5 py-2.5 text-xs font-bold text-brand-gold border border-brand-gold transition sm:text-sm">All</button>
+          <button type="button" data-cat="Hair Styling"
+            class="filter-btn rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-brand-dark border border-brand-dark/15 transition hover:border-brand-sage sm:text-sm">Hair
+            Styling</button>
+          <button type="button" data-cat="Skin & Facials"
+            class="filter-btn rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-brand-dark border border-brand-dark/15 transition hover:border-brand-sage sm:text-sm">Skin
+            &amp; Facials</button>
+          <button type="button" data-cat="Bridal & Groom"
+            class="filter-btn rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-brand-dark border border-brand-dark/15 transition hover:border-brand-sage sm:text-sm">Bridal
+            &amp; Groom</button>
+          <button type="button" data-cat="Spa & Wellness"
+            class="filter-btn rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-brand-dark border border-brand-dark/15 transition hover:border-brand-sage sm:text-sm">Spa
+            &amp; Wellness</button>
+        </div>
+
+        <!-- Dynamic Service Cards Grid -->
+        <div id="servicesGrid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ABOUT ==================== -->
+    <section id="view-about" class="page-view">
+      <!-- Page Banner -->
+      <div class="bg-brand-dark py-16 text-center text-white">
+        <div class="mx-auto max-w-4xl px-4">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">Our Philosophy</span>
+          <h1 class="font-editorial mt-2 text-4xl font-bold sm:text-5xl">About Naz Beauty Saloon</h1>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-brand-muted sm:text-base">
+            Founded on the belief that luxury self-care should feel serene, honest, and deeply restorative.
+          </p>
+        </div>
+      </div>
+
+      <!-- Story & Craftsmanship -->
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-sage">Our Story</span>
+            <h2 class="font-editorial mt-2 text-3xl font-bold text-brand-dark sm:text-4xl">Where Modern Artistry Meets
+              Quiet Luxury</h2>
+            <p class="mt-4 text-sm leading-relaxed text-brand-dark/75 sm:text-base">
+              Born in the heart of Karachi, Naz Beauty Saloon was created to replace rushed, noisy salons with an
+              unhurried sanctuary, bringing together timeless radiance, botanical purity, and calm.
+            </p>
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-brand-dark/10 bg-white p-4">
+                <div class="font-editorial text-lg font-bold text-brand-sage">Hygiene First</div>
+                <p class="mt-1 text-xs text-brand-dark/70">Hospital-grade autoclaves &amp; single-use kits.</p>
+              </div>
+              <div class="rounded-2xl border border-brand-dark/10 bg-white p-4">
+                <div class="font-editorial text-lg font-bold text-brand-gold">Clean Products</div>
+                <p class="mt-1 text-xs text-brand-dark/70">100% authentic, cruelty-free global brands.</p>
+              </div>
+              <div class="rounded-2xl border border-brand-dark/10 bg-white p-4">
+                <div class="font-editorial text-lg font-bold text-brand-dark">Master Craft</div>
+                <p class="mt-1 text-xs text-brand-dark/70">Internationally trained specialists.</p>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-3xl border border-brand-gold/30 bg-white p-2 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=900&q=80"
+              alt="Luxury Spa Aesthetics"
+              onerror="this.src='https://placehold.co/700x480/0a191e/d8b65c?text=Naz+Beauty+Saloon+Philosophy'"
+              class="h-80 w-full rounded-2xl object-cover sm:h-96" />
+          </div>
+        </div>
+
+        <!-- Meet Our Master Stylists -->
+        <div class="mt-20">
+          <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-sage">The Artisans</span>
+            <h2 class="font-editorial mt-2 text-3xl font-bold text-brand-dark sm:text-4xl">Meet Our Master Stylists</h2>
+          </div>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="luxury-card overflow-hidden rounded-2xl border border-brand-dark/10 bg-white">
+              <img src="https://placehold.co/500x420/0a191e/d8b65c?text=Zara+A.+%7C+Creative+Director" alt="Zara Ahmed"
+                class="h-56 w-full object-cover" />
+              <div class="p-5">
+                <h3 class="font-editorial text-lg font-bold text-brand-dark">Zara Ahmed</h3>
+                <p class="text-xs font-semibold text-brand-sage">Creative Director &amp; Bridal</p>
+                <p class="mt-2 text-xs text-brand-dark/70">11+ years specializing in luminous soft-glam &amp; couture
+                  bridal styling.</p>
+              </div>
+            </div>
+            <div class="luxury-card overflow-hidden rounded-2xl border border-brand-dark/10 bg-white">
+              <img src="https://placehold.co/500x420/0f242b/4a9878?text=Tariq+M.+%7C+Master+Colorist"
+                alt="Tariq Mahmood" class="h-56 w-full object-cover" />
+              <div class="p-5">
+                <h3 class="font-editorial text-lg font-bold text-brand-dark">Tariq Mahmood</h3>
+                <p class="text-xs font-semibold text-brand-sage">Master Colorist</p>
+                <p class="mt-2 text-xs text-brand-dark/70">9+ years in ammonia-free balayage, babylights, and precision
+                  cuts.</p>
+              </div>
+            </div>
+            <div class="luxury-card overflow-hidden rounded-2xl border border-brand-dark/10 bg-white">
+              <img src="https://placehold.co/500x420/0a191e/d8b65c?text=Hira+S.+%7C+Lead+Esthetician" alt="Hira Salman"
+                class="h-56 w-full object-cover" />
+              <div class="p-5">
+                <h3 class="font-editorial text-lg font-bold text-brand-dark">Hira Salman</h3>
+                <p class="text-xs font-semibold text-brand-sage">Lead Esthetician</p>
+                <p class="mt-2 text-xs text-brand-dark/70">Certified in HydraFacial MD, botanical peels, and barrier
+                  repair.</p>
+              </div>
+            </div>
+            <div class="luxury-card overflow-hidden rounded-2xl border border-brand-dark/10 bg-white">
+              <img src="https://placehold.co/500x420/0f242b/4a9878?text=Bilal+K.+%7C+Spa+Specialist" alt="Bilal Khan"
+                class="h-56 w-full object-cover" />
+              <div class="p-5">
+                <h3 class="font-editorial text-lg font-bold text-brand-dark">Bilal Khan</h3>
+                <p class="text-xs font-semibold text-brand-sage">Holistic Spa Lead</p>
+                <p class="mt-2 text-xs text-brand-dark/70">Specialist in deep tissue, hot stone, and aromatherapy
+                  rituals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="mx-auto mt-20 max-w-3xl">
+          <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-brand-sage">Good To Know</span>
+            <h2 class="font-editorial mt-2 text-3xl font-bold text-brand-dark">Frequently Asked Questions</h2>
+          </div>
+          <div class="mt-8 space-y-3" id="faqList">
+            <div class="faq-item rounded-2xl border border-brand-dark/10 bg-white">
+              <button type="button"
+                class="faq-toggle flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-brand-dark">
+                <span>Do I need to book an appointment in advance?</span>
+                <span class="faq-icon text-xl font-normal text-brand-gold transition-transform duration-200">+</span>
+              </button>
+              <div class="faq-content px-6 pb-4 text-sm text-brand-dark/75">
+                We highly recommend booking at least 24 hours in advance—especially for weekends and bridal
+                consultations—to guarantee your preferred master stylist.
+              </div>
+            </div>
+            <div class="faq-item rounded-2xl border border-brand-dark/10 bg-white">
+              <button type="button"
+                class="faq-toggle flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-brand-dark">
+                <span>What products do you use for hair and skin?</span>
+                <span class="faq-icon text-xl font-normal text-brand-gold transition-transform duration-200">+</span>
+              </button>
+              <div class="faq-content px-6 pb-4 text-sm text-brand-dark/75">
+                All rituals exclusively use authentic, imported salon-grade products including ammonia-free color
+                systems and dermatologist-tested botanical skincare.
+              </div>
+            </div>
+            <div class="faq-item rounded-2xl border border-brand-dark/10 bg-white">
+              <button type="button"
+                class="faq-toggle flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-brand-dark">
+                <span>Do you offer private bridal suites?</span>
+                <span class="faq-icon text-xl font-normal text-brand-gold transition-transform duration-200">+</span>
+              </button>
+              <div class="faq-content px-6 pb-4 text-sm text-brand-dark/75">
+                Yes! Our Clifton flagship features two completely private, sunlit bridal suites with dedicated
+                refreshment service for you and your family.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT & BOOKING ==================== -->
+    <section id="view-contact" class="page-view">
+      <!-- Page Banner -->
+      <div class="bg-brand-dark py-16 text-center text-white">
+        <div class="mx-auto max-w-4xl px-4">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-sageLight">Reserve Your Visit</span>
+          <h1 class="font-editorial mt-2 text-4xl font-bold sm:text-5xl">Book an Appointment</h1>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-brand-muted sm:text-base">
+            Complete the form below or message our concierge instantly on WhatsApp for same-day availability.
+          </p>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+
+          <!-- Booking Form -->
+          <div class="rounded-3xl border border-brand-dark/10 bg-white p-6 shadow-xl sm:p-10 lg:col-span-7">
+            <h2 class="font-editorial text-2xl font-bold text-brand-dark">Appointment Details</h2>
+            <p class="mt-1 text-sm text-brand-dark/65">Our concierge will confirm your exact time slot within 15
+              minutes.</p>
+
+            <form id="bookingForm" class="mt-6 space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="fullName" class="mb-1.5 block text-xs font-bold text-brand-dark">Full Name *</label>
+                  <input id="fullName" type="text" required placeholder="e.g. Ayesha Khan"
+                    class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage" />
+                </div>
+                <div>
+                  <label for="phone" class="mb-1.5 block text-xs font-bold text-brand-dark">Phone / WhatsApp *</label>
+                  <input id="phone" type="tel" required placeholder="03XX-XXXXXXX"
+                    class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage" />
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="email" class="mb-1.5 block text-xs font-bold text-brand-dark">Email (Optional)</label>
+                  <input id="email" type="email" placeholder="you@example.com"
+                    class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage" />
+                </div>
+                <div>
+                  <label for="serviceSelect" class="mb-1.5 block text-xs font-bold text-brand-dark">Select Service
+                    *</label>
+                  <select id="serviceSelect" required
+                    class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage">
+                    <option value="">Choose a ritual...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="prefDate" class="mb-1.5 block text-xs font-bold text-brand-dark">Preferred Date *</label>
+                  <input id="prefDate" type="date" required
+                    class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage" />
+                </div>
+                <div>
+                  <label for="prefTime" class="mb-1.5 block text-xs font-bold text-brand-dark">Preferred Time *</label>
+                  <select id="prefTime" required
+                    class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage">
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="1:00 PM">1:00 PM</option>
+                    <option value="3:30 PM">3:30 PM</option>
+                    <option value="5:30 PM">5:30 PM</option>
+                    <option value="7:30 PM">7:30 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="notes" class="mb-1.5 block text-xs font-bold text-brand-dark">Special Requests / Stylist
+                  Preference</label>
+                <textarea id="notes" rows="3" placeholder="Any allergies, bridal event date, or stylist request..."
+                  class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm outline-none transition focus:border-brand-sage"></textarea>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                <button type="submit"
+                  class="flex-1 rounded-xl bg-brand-dark px-6 py-3.5 text-sm font-bold text-brand-gold transition hover:bg-brand-surface">
+                  Confirm Appointment Request
+                </button>
+                <button type="button" onclick="sendWhatsAppBooking()"
+                  class="flex items-center justify-center gap-2 rounded-xl bg-brand-sage px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-sageLight">
+                  Book via WhatsApp
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation Box -->
+            <div id="bookingConfirmation"
+              class="mt-5 hidden rounded-2xl border border-brand-sage bg-brand-sage/10 p-4 text-sm text-brand-dark">
+              <strong class="text-brand-sage">✓ Appointment Request Received!</strong> Thank you, <span id="confirmName"
+                class="font-bold"></span>. We have reserved your request for <span id="confirmService"
+                class="font-bold"></span> and will message you on WhatsApp shortly.
+            </div>
+          </div>
+
+          <!-- Studio Info & Map Card -->
+          <div class="space-y-6 lg:col-span-5">
+            <div class="rounded-3xl bg-brand-dark p-6 text-white sm:p-8">
+              <h3 class="font-editorial text-2xl font-bold text-brand-gold">Visit Our Sanctuary</h3>
+              <div class="mt-6 space-y-4 text-sm">
+                <div>
+                  <span
+                    class="block text-xs font-semibold uppercase tracking-widest text-brand-sageLight">Address</span>
+                  <p class="mt-1 text-brand-offwhite/90">Plot 14-C, Zamzama Commercial Lane 6, DHA Phase 5 / Clifton,
+                    Karachi</p>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-widest text-brand-sageLight">Opening
+                    Hours</span>
+                  <p class="mt-1 text-brand-offwhite/90">Mon – Sun: 11:00 AM – 10:00 PM</p>
+                </div>
+                <div>
+                  <span
+                    class="block text-xs font-semibold uppercase tracking-widest text-brand-sageLight">Concierge</span>
+                  <p class="mt-1 text-brand-offwhite/90">+92 300 0000000 • concierge@aurumandsage.pk</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Placeholder Card -->
+            <div class="overflow-hidden rounded-3xl border border-brand-gold/30 bg-white p-2 shadow-lg">
+              <div
+                class="relative flex h-64 flex-col items-center justify-center rounded-2xl bg-brand-dark text-center text-white">
+                <svg class="h-10 w-10 text-brand-gold" fill="none" stroke="currentColor" stroke-width="1.8"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <p class="font-editorial mt-2 text-lg font-bold">Zamzama, DHA Phase 5</p>
+                <p class="mt-1 text-xs text-brand-muted">Complimentary valet parking available</p>
+                <a href="https://maps.google.com/?q=Zamzama+DHA+Phase+5+Karachi" target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-4 rounded-xl bg-brand-sage px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-gold hover:text-brand-dark">
+                  Open in Google Maps →
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SHARED FOOTER ==================== -->
+  <footer class="border-t border-brand-gold/20 bg-brand-dark text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <span class="font-editorial text-xl font-bold">Naz <span class="text-brand-gold">Beauty Saloon</span></span>
+          <p class="mt-3 text-xs leading-relaxed text-brand-muted">
+            Karachi's luxury sanctuary for bespoke hair artistry, botanical skincare, bridal glamour, and holistic spa
+            therapy.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-brand-gold">Navigation</h4>
+          <ul class="mt-3 space-y-2 text-xs text-brand-muted">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-white">Home</button></li>
+            <li><button type="button" onclick="navigateTo('services')" class="hover:text-white">Services &amp;
+                Pricing</button></li>
+            <li><button type="button" onclick="navigateTo('about')" class="hover:text-white">About Our Studio</button>
+            </li>
+            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-white">Book Appointment</button>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-brand-gold">Hours</h4>
+          <p class="mt-3 text-xs text-brand-muted">Monday – Sunday<br />11:00 AM – 10:00 PM</p>
+          <p class="mt-2 text-xs text-brand-sageLight">DHA Phase 5 &amp; Clifton, Karachi</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-brand-gold">Private Offers</h4>
+          <p class="mt-3 text-xs text-brand-muted">Receive seasonal spa invitations.</p>
+          <form
+            onsubmit="event.preventDefault(); document.getElementById('newsToast').classList.remove('hidden'); this.reset();"
+            class="mt-3 flex gap-2">
+            <input type="email" required placeholder="Email address"
+              class="w-full rounded-lg border border-brand-gold/30 bg-brand-surface px-3 py-2 text-xs text-white outline-none focus:border-brand-gold" />
+            <button type="submit"
+              class="rounded-lg bg-brand-sage px-3 py-2 text-xs font-bold text-white hover:bg-brand-sageLight">Join</button>
+          </form>
+          <p id="newsToast" class="mt-2 hidden text-[11px] text-brand-gold">✓ Subscribed successfully!</p>
+        </div>
+      </div>
+      <div class="mt-10 border-t border-brand-gold/15 pt-6 text-center text-xs text-brand-muted">
+        © 2026 Naz Beauty Saloon. Crafted with botanical elegance.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Naz%20Beauty%20Saloon%2C%20I%20would%20like%20to%20book%20an%20appointment."
+    target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+    class="wa-pulse fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-sage text-white shadow-2xl transition hover:scale-105 hover:bg-brand-gold hover:text-brand-dark">
+    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.9 11.9 0 005.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.84 9.84 0 01-1.51-5.25c0-5.44 4.42-9.86 9.86-9.86 2.63 0 5.11 1.03 6.97 2.89a9.8 9.8 0 012.89 6.98c0 5.44-4.43 9.83-9.87 9.83zm5.41-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+    </svg>
+  </a>
+
+  <!-- ==================== BOOK NOW APPOINTMENT MODAL ==================== -->
+  <div id="bookNowModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-dark/80 p-4 backdrop-blur-sm">
+    <div
+      class="modal-panel relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-brand-gold/35 bg-white p-6 text-brand-dark shadow-2xl sm:p-8">
+
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-brand-dark/10 pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-sage">Instant Concierge
+            Booking</span>
+          <h2 id="bookModalTitle" class="font-editorial mt-1 text-2xl font-bold text-brand-dark sm:text-3xl">Book Your
+            Ritual</h2>
+        </div>
+        <button type="button" onclick="closeBookModal()" aria-label="Close booking modal"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-dark/15 bg-brand-offwhite text-brand-dark transition hover:border-brand-gold hover:bg-brand-dark hover:text-brand-gold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="modalBookingForm" class="mt-5 space-y-5">
+
+        <!-- 1. Service Selection -->
+        <div>
+          <label for="modalServiceSelect"
+            class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-brand-dark">1. Select Service &amp;
+            Price</label>
+          <select id="modalServiceSelect" onchange="updateBookingSummary()" required
+            class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-3 text-sm font-medium text-brand-dark outline-none transition focus:border-brand-sage">
+            <!-- Populated dynamically from SERVICES_DATA -->
+          </select>
+        </div>
+
+        <!-- 2. Stylist / Specialist Picker -->
+        <div>
+          <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-brand-dark">2. Choose
+            Specialist</label>
+          <div id="stylistPicker" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <button type="button" data-stylist="Any Available Specialist" onclick="selectStylist(this)"
+              class="stylist-btn rounded-xl border border-brand-dark bg-brand-dark px-3 py-2.5 text-left transition">
+              <div class="text-xs font-bold text-brand-gold">Any Specialist</div>
+              <div class="text-[10px] text-brand-muted">Earliest slot</div>
+            </button>
+            <button type="button" data-stylist="Zara Ahmed (Creative Dir.)" onclick="selectStylist(this)"
+              class="stylist-btn rounded-xl border border-brand-dark/15 bg-brand-offwhite px-3 py-2.5 text-left transition hover:border-brand-sage">
+              <div class="text-xs font-bold text-brand-dark">Zara Ahmed</div>
+              <div class="text-[10px] text-brand-sage">Bridal &amp; Glam</div>
+            </button>
+            <button type="button" data-stylist="Tariq Mahmood (Colorist)" onclick="selectStylist(this)"
+              class="stylist-btn rounded-xl border border-brand-dark/15 bg-brand-offwhite px-3 py-2.5 text-left transition hover:border-brand-sage">
+              <div class="text-xs font-bold text-brand-dark">Tariq M.</div>
+              <div class="text-[10px] text-brand-sage">Hair &amp; Color</div>
+            </button>
+            <button type="button" data-stylist="Hira Salman (Esthetician)" onclick="selectStylist(this)"
+              class="stylist-btn rounded-xl border border-brand-dark/15 bg-brand-offwhite px-3 py-2.5 text-left transition hover:border-brand-sage">
+              <div class="text-xs font-bold text-brand-dark">Hira Salman</div>
+              <div class="text-[10px] text-brand-sage">Skin &amp; Spa</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Date & Time Slot Picker -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="modalDate" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-brand-dark">3.
+              Preferred Date</label>
+            <input id="modalDate" type="date" onchange="updateBookingSummary()" required
+              class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-2.5 text-sm outline-none transition focus:border-brand-sage" />
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-brand-dark">4. Time Slot</label>
+            <div id="modalSlotChips" class="flex flex-wrap gap-1.5">
+              <button type="button" data-slot="11:30 AM" onclick="selectSlot(this)"
+                class="slot-chip rounded-lg border border-brand-dark/15 bg-brand-offwhite px-2.5 py-1.5 text-xs font-semibold text-brand-dark transition hover:border-brand-sage">11:30
+                AM</button>
+              <button type="button" data-slot="2:00 PM" onclick="selectSlot(this)"
+                class="slot-chip rounded-lg border border-brand-dark bg-brand-dark px-2.5 py-1.5 text-xs font-bold text-brand-gold transition">2:00
+                PM</button>
+              <button type="button" data-slot="4:30 PM" onclick="selectSlot(this)"
+                class="slot-chip rounded-lg border border-brand-dark/15 bg-brand-offwhite px-2.5 py-1.5 text-xs font-semibold text-brand-dark transition hover:border-brand-sage">4:30
+                PM</button>
+              <button type="button" data-slot="7:00 PM" onclick="selectSlot(this)"
+                class="slot-chip rounded-lg border border-brand-dark/15 bg-brand-offwhite px-2.5 py-1.5 text-xs font-semibold text-brand-dark transition hover:border-brand-sage">7:00
+                PM</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Client Details -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="modalClientName" class="mb-1.5 block text-xs font-bold text-brand-dark">Your Name *</label>
+            <input id="modalClientName" type="text" oninput="updateBookingSummary()" required
+              placeholder="e.g. Mehreen Tariq"
+              class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-2.5 text-sm outline-none transition focus:border-brand-sage" />
+          </div>
+          <div>
+            <label for="modalClientPhone" class="mb-1.5 block text-xs font-bold text-brand-dark">WhatsApp Number
+              *</label>
+            <input id="modalClientPhone" type="tel" oninput="updateBookingSummary()" required placeholder="03XX-XXXXXXX"
+              class="w-full rounded-xl border border-brand-dark/20 bg-brand-offwhite px-4 py-2.5 text-sm outline-none transition focus:border-brand-sage" />
+          </div>
+        </div>
+
+        <!-- Live Booking Summary Box -->
+        <div class="rounded-2xl border border-brand-gold/30 bg-brand-dark p-4 text-white">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-gold">
+            <span>Live Booking Summary</span>
+            <span id="summaryDuration" class="text-brand-sageLight">60 mins</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <div id="summaryServiceName" class="font-editorial text-base font-bold text-white">Signature Haircut &amp;
+                Blowout</div>
+              <div id="summaryMeta" class="text-xs text-brand-muted">Any Available Specialist • Today • 2:00 PM</div>
+            </div>
+            <div id="summaryPrice" class="font-editorial text-lg font-bold text-brand-gold">PKR 4,500</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Confirm Demo + One-Click WhatsApp -->
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <button type="submit"
+            class="flex-1 rounded-xl bg-brand-gold px-6 py-3.5 text-sm font-bold text-brand-dark shadow-lg shadow-brand-gold/15 transition hover:bg-brand-goldLight">
+            Confirm Booking
+          </button>
+          <a id="modalWhatsAppLink" href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 rounded-xl bg-brand-sage px-5 py-3.5 text-sm font-bold text-white transition hover:bg-brand-sageLight">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.9 11.9 0 005.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.84 9.84 0 01-1.51-5.25c0-5.44 4.42-9.86 9.86-9.86 2.63 0 5.11 1.03 6.97 2.89a9.8 9.8 0 012.89 6.98c0 5.44-4.43 9.83-9.87 9.83zm5.41-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+            Book on WhatsApp
+          </a>
+        </div>
+
+        <!-- Live Confirmation Summary Card (Shown on Submit) -->
+        <div id="modalConfirmationCard"
+          class="hidden rounded-2xl border border-brand-sage bg-brand-sage/10 p-4 text-sm text-brand-dark">
+          <div class="font-bold text-brand-sage">✓ Appointment Confirmed (Demo Preview)</div>
+          <p id="modalConfirmationText" class="mt-1 text-xs leading-relaxed text-brand-dark/85"></p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+  <script>
+    // Full Luxury Service Catalog
+    const SERVICES_DATA = [
+      { name: 'Signature Haircut & Blowout', category: 'Hair Styling', duration: '60 mins', price: 'PKR 4,500', desc: 'Tailored precision cut, scalp cleanse, and bouncy editorial blowout.' },
+      { name: 'Ammonia-Free Balayage & Gloss', category: 'Hair Styling', duration: '180 mins', price: 'PKR 22,000', desc: 'Hand-painted sunlit dimension finished with a luminous bonding gloss.' },
+      { name: 'Organic Keratin Smoothing', category: 'Hair Styling', duration: '150 mins', price: 'PKR 16,500', desc: 'Frizz-control botanical infusion for silky, humidity-proof shine.' },
+      { name: '24K Gold Radiance Facial', category: 'Skin & Facials', duration: '75 mins', price: 'PKR 12,500', desc: 'Cellular brightening ritual using 24K gold leaf and soothing sage serum.' },
+      { name: 'HydraFacial MD Deep Cleanse', category: 'Skin & Facials', duration: '60 mins', price: 'PKR 9,500', desc: 'Gentle vortex extraction, antioxidant infusion, and instant glass-skin glow.' },
+      { name: 'Botanical Detox Peel', category: 'Skin & Facials', duration: '45 mins', price: 'PKR 8,000', desc: 'Refines texture, minimizes pores, and restores balanced skin tone.' },
+      { name: 'Signature Bridal Makeup Package', category: 'Bridal & Groom', duration: '240 mins', price: 'PKR 45,000', desc: 'Bespoke Barat/Walima artistry in a private suite with hair & draping.' },
+      { name: 'Party Soft-Glam Makeup', category: 'Bridal & Groom', duration: '90 mins', price: 'PKR 18,000', desc: 'Luminous, camera-ready soft glam tailored to your outfit and lighting.' },
+      { name: 'Executive Groom Package', category: 'Bridal & Groom', duration: '120 mins', price: 'PKR 14,000', desc: 'Bespoke haircut, beard sculpting, detox facial, and relaxing head spa.' },
+      { name: 'Aromatherapy Full Body Massage', category: 'Spa & Wellness', duration: '75 mins', price: 'PKR 8,500', desc: 'Warm eucalyptus and sage essential oils to melt away deep tension.' },
+      { name: 'Moroccan Hammam Body Scrub', category: 'Spa & Wellness', duration: '60 mins', price: 'PKR 7,500', desc: 'Traditional black soap steam exfoliation for velvety-smooth skin.' },
+      { name: 'Hot Stone Therapy Ritual', category: 'Spa & Wellness', duration: '90 mins', price: 'PKR 10,500', desc: 'Heated basalt stones restore circulation and calm the nervous system.' }
+    ];
+
+    // Multi-Page Navigation Router
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      const target = document.getElementById(`view-${pageId}`);
+      if (target) target.classList.add('active');
+
+      // Update Desktop Nav active indicator
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+
+      // Update Mobile Nav active styling
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('text-brand-gold', 'bg-brand-surface/80');
+          btn.classList.remove('text-white');
+        } else {
+          btn.classList.remove('text-brand-gold', 'bg-brand-surface/80');
+          btn.classList.add('text-white');
+        }
+      });
+
+      // Close mobile drawer if open
+      document.getElementById('mobileDrawer').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    });
+
+    // Render Service Cards with Filtering
+    function renderServices(category = 'All') {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = category === 'All'
+        ? SERVICES_DATA
+        : SERVICES_DATA.filter(s => s.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="luxury-card flex flex-col justify-between rounded-2xl border border-brand-dark/10 bg-white p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-brand-sage/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-sage">${item.category}</span>
+              <span class="text-xs font-medium text-brand-dark/60">${item.duration}</span>
+            </div>
+            <h3 class="font-editorial mt-4 text-xl font-bold text-brand-dark">${item.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-dark/70">${item.desc}</p>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-brand-dark/10 pt-4">
+            <span class="font-editorial text-lg font-bold text-brand-dark">${item.price}</span>
+            <button type="button" onclick="openBookModal('${item.name.replace(/'/g, "\\'")}')" class="rounded-xl bg-brand-dark px-4 py-2 text-xs font-bold text-brand-gold transition hover:bg-brand-sage hover:text-white">
+              Book Now
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Populate Service Select Dropdown on Contact Page AND Book Now Modal
+    function populateServiceSelect() {
+      const contactSelect = document.getElementById('serviceSelect');
+      const modalSelect = document.getElementById('modalServiceSelect');
+      SERVICES_DATA.forEach(s => {
+        const opt1 = document.createElement('option');
+        opt1.value = s.name;
+        opt1.textContent = `${s.name} — ${s.price}`;
+        contactSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = s.name;
+        opt2.textContent = `${s.name} (${s.duration}) — ${s.price}`;
+        modalSelect.appendChild(opt2);
+      });
+    }
+
+    // Book Now Modal State & Controls
+    let selectedStylist = 'Any Available Specialist';
+    let selectedSlot = '2:00 PM';
+
+    function openBookModal(serviceName = '') {
+      const modal = document.getElementById('bookNowModal');
+      const modalSelect = document.getElementById('modalServiceSelect');
+      if (serviceName && [...modalSelect.options].some(o => o.value === serviceName)) {
+        modalSelect.value = serviceName;
+      }
+      document.getElementById('modalConfirmationCard').classList.add('hidden');
+      updateBookingSummary();
+      modal.classList.remove('hidden');
+      modal.classList.add('modal-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookModal() {
+      const modal = document.getElementById('bookNowModal');
+      modal.classList.remove('modal-open');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function selectStylist(btn) {
+      selectedStylist = btn.dataset.stylist;
+      document.querySelectorAll('.stylist-btn').forEach(b => {
+        b.className = 'stylist-btn rounded-xl border border-brand-dark/15 bg-brand-offwhite px-3 py-2.5 text-left transition hover:border-brand-sage';
+        b.children[0].className = 'text-xs font-bold text-brand-dark';
+        b.children[1].className = 'text-[10px] text-brand-sage';
+      });
+      btn.className = 'stylist-btn rounded-xl border border-brand-dark bg-brand-dark px-3 py-2.5 text-left transition';
+      btn.children[0].className = 'text-xs font-bold text-brand-gold';
+      btn.children[1].className = 'text-[10px] text-brand-muted';
+      updateBookingSummary();
+    }
+
+    function selectSlot(chip) {
+      selectedSlot = chip.dataset.slot;
+      document.querySelectorAll('.slot-chip').forEach(c => {
+        c.className = 'slot-chip rounded-lg border border-brand-dark/15 bg-brand-offwhite px-2.5 py-1.5 text-xs font-semibold text-brand-dark transition hover:border-brand-sage';
+      });
+      chip.className = 'slot-chip rounded-lg border border-brand-dark bg-brand-dark px-2.5 py-1.5 text-xs font-bold text-brand-gold transition';
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const serviceName = document.getElementById('modalServiceSelect').value;
+      const serviceObj = SERVICES_DATA.find(s => s.name === serviceName) || SERVICES_DATA[0];
+      const dateVal = document.getElementById('modalDate').value || 'Selected Date';
+      const clientName = document.getElementById('modalClientName').value.trim();
+      const clientPhone = document.getElementById('modalClientPhone').value.trim();
+
+      document.getElementById('summaryServiceName').textContent = serviceObj.name;
+      document.getElementById('summaryDuration').textContent = serviceObj.duration;
+      document.getElementById('summaryPrice').textContent = serviceObj.price;
+      document.getElementById('summaryMeta').textContent = `${selectedStylist} • ${dateVal} • ${selectedSlot}`;
+
+      const waText = encodeURIComponent(
+        `Assalam-o-Alaikum Naz Beauty Saloon!\nI would like to book:\n• Service: ${serviceObj.name} (${serviceObj.price})\n• Specialist: ${selectedStylist}\n• Date & Slot: ${dateVal} at ${selectedSlot}` +
+        (clientName ? `\n• Name: ${clientName}` : '') +
+        (clientPhone ? `\n• Phone: ${clientPhone}` : '')
+      );
+      document.getElementById('modalWhatsAppLink').href = `https://wa.me/923000000000?text=${waText}`;
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('bookNowModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookNowModal') closeBookModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBookModal();
+    });
+
+    // Modal Booking Form Submission
+    document.getElementById('modalBookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const serviceName = document.getElementById('modalServiceSelect').value;
+      const serviceObj = SERVICES_DATA.find(s => s.name === serviceName) || SERVICES_DATA[0];
+      const dateVal = document.getElementById('modalDate').value;
+      const clientName = document.getElementById('modalClientName').value.trim();
+      const clientPhone = document.getElementById('modalClientPhone').value.trim();
+
+      const confBox = document.getElementById('modalConfirmationCard');
+      const confText = document.getElementById('modalConfirmationText');
+      confText.textContent = `Booked for ${clientName} (${clientPhone}) — ${serviceObj.name} (${serviceObj.price}) with ${selectedStylist} on ${dateVal} at ${selectedSlot}.`;
+      confBox.classList.remove('hidden');
+    });
+
+    // Pre-select Service and Jump to Contact Page
+    function bookService(serviceName) {
+      navigateTo('contact');
+      const select = document.getElementById('serviceSelect');
+      if (select) select.value = serviceName;
+      setTimeout(() => document.getElementById('fullName')?.focus({ preventScroll: true }), 400);
+    }
+
+    // Filter Buttons Event Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-brand-dark border border-brand-dark/15 transition hover:border-brand-sage sm:text-sm';
+        });
+        btn.className = 'filter-btn rounded-full bg-brand-dark px-5 py-2.5 text-xs font-bold text-brand-gold border border-brand-gold transition sm:text-sm';
+        renderServices(btn.dataset.cat);
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    // Booking Form Submission
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      document.getElementById('confirmName').textContent = name;
+      document.getElementById('confirmService').textContent = service;
+      document.getElementById('bookingConfirmation').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // One-Click Pre-Filled WhatsApp Booking
+    function sendWhatsAppBooking() {
+      const name = document.getElementById('fullName').value.trim() || 'Guest';
+      const service = document.getElementById('serviceSelect').value || 'a salon ritual';
+      const date = document.getElementById('prefDate').value || 'earliest available';
+      const time = document.getElementById('prefTime').value || 'any time';
+      const msg = encodeURIComponent(`Assalam-o-Alaikum Naz Beauty Saloon! My name is ${name}. I would like to book ${service} on ${date} at ${time}.`);
+      window.open(`https://wa.me/923000000000?text=${msg}`, '_blank');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices('All');
+      populateServiceSelect();
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('prefDate').setAttribute('min', today);
+      const modalDateInput = document.getElementById('modalDate');
+      modalDateInput.setAttribute('min', today);
+      modalDateInput.value = today;
+      updateBookingSummary();
+    });
+  </script>
+</body>
+
+</html>
